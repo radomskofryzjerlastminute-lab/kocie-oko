@@ -4,7 +4,7 @@ const $=i=>document.getElementById(i),stage=$('stage'),video=$('video'),still=$(
 const SERWER='https://mqocnmjzvysidskgoxrn.supabase.co/functions/v1/kocie-oko',KLUCZ='sb_publishable_evKfPLuliY64gf7bnxFNXw_PtV1FUQr';
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),sup=t=>t?.getCapabilities?.()||{},INAPP=/FBAN|FBAV|Instagram|Messenger/i.test(navigator.userAgent);
 /* ustawienia: tylko w tej przeglądarce */
-let U={r:'1',k:'',lit:1,tempo:1,glos:'',mow:false,ai:0,stab:true,kolory:0,obiektyw:''};try{Object.assign(U,JSON.parse(localStorage.getItem('kocieoko')))}catch{}
+let U={r:'1',k:'',lit:1,tempo:1,glos:'',mow:false,ai:0,stb:true,kolory:0,obiektyw:''};try{Object.assign(U,JSON.parse(localStorage.getItem('kocieoko')))}catch{}
 const zapisz=()=>{try{localStorage.setItem('kocieoko',JSON.stringify(U))}catch{}};
 function wyglad(){KOR.dataset.r=U.r;if(U.k)KOR.dataset.k=U.k;else delete KOR.dataset.k;$('tekst').style.setProperty('--lit',U.lit);MOWA.tempo=U.tempo;MOWA.glos=U.glos;
   for(const[i,k]of[['uR','r'],['uK','k']])for(const b of $(i).children)b.setAttribute('aria-pressed',b.dataset[k]===U[k]);$('uM').checked=U.mow;$('tempo').textContent=NAZWY[U.tempo]||U.tempo}
@@ -52,7 +52,7 @@ function draw(){
 function ui(){still.hidden=!orig;video.hidden=!!orig;$('torch').setAttribute('aria-pressed',torch);$('freeze').setAttribute('aria-pressed',!!orig);$('freeze').innerHTML=`<svg><use href="#${orig?'i-graj':'i-stop'}"/></svg><span>${orig?'Na żywo':'Stop klatka'}</span>`;draw()}
 let zBusy=false;
 /* przy stabilizacji aparat zbliża trochę mniej, a resztę powiększamy sami: ten zapas po bokach pozwala przesuwać obraz */
-const celHw=()=>clamp(U.stab?z/Math.min(1.3+.5*clamp((z-2)/6,0,1),z):z,1,hwMax);
+const celHw=()=>clamp(U.stb?z/Math.min(1.3+.5*clamp((z-2)/6,0,1),z):z,1,hwMax);
 async function pushZoom(){if(zBusy||!track||orig||hwMax<=1)return;zBusy=true;try{for(let w;track&&!orig&&Math.abs((w=celHw())-hw)>.01;){await track.applyConstraints({advanced:[{zoom:w*base}]});hw=w;draw()}}catch{hwMax=Math.max(1,hw)}zBusy=false}
 function setZoom(v,cx=0,cy=0){const a=digital();z=clamp(v,1,ZMAX);if(orig)z=Math.max(z,stillHw);const k=digital()/a;px=cx-(cx-px)*k;py=cy-(cy-py)*k;draw();pushZoom()}
 const BLAD={NotAllowedError:'Brak zgody na aparat. Jak ją włączyć, przeczytasz na pierwszym ekranie w „Pomocy”.',NotFoundError:'Nie znaleziono aparatu w tym urządzeniu.',NotReadableError:'Aparat jest zajęty przez inną aplikację. Zamknij ją i spróbuj ponownie.',NoApi:'Ta przeglądarka nie udostępnia aparatu. Otwórz stronę w Chrome lub Safari.'};
@@ -90,17 +90,18 @@ function kadr(max=2600,zr){
   const g=c.getContext('2d');g.imageSmoothingQuality='high';g.scale(k,k);g.translate(W/2-x0+px+(orig?0:kor[0]),H/2-y0+py+(orig?0:kor[1]));g.scale(d,d);g.rotate(rot*Math.PI/180);g.drawImage(src,-sw*f/2,-sh*f/2,sw*f,sh*f);return c;
 }
 /* stabilizacja na żywo: każdą klatkę rysujemy sami, przesuniętą o wyliczoną poprawkę */
-const stab=$('stab');let kor=[0,0],petla=0;
+const stab=$('stab');let kor=[0,0],petla=0,stN=0,stI=0,petlaStop=false; /* petlaStop: w tej sesji wyłączona, bo telefon nie nadąża */
 function rysujWidok(g,x,y){const sw=video.videoWidth,sh=video.videoHeight,W=stage.clientWidth,H=stage.clientHeight,side=rot%180!==0,f=Math.max((side?H:W)/sw,(side?W:H)/sh),d=digital();g.translate(W/2+px+x,H/2+py+y);g.scale(d,d);g.rotate(rot*Math.PI/180);g.drawImage(video,-sw*f/2,-sh*f/2,sw*f,sh*f)}
 function stabKlatka(){
   const W=stage.clientWidth,H=stage.clientHeight,sw=video.videoWidth,sh=video.videoHeight,side=rot%180!==0,d=digital(),f=Math.max((side?H:W)/sw,(side?W:H)/sh),mx=Math.max(0,((side?sh:sw)*f*d-W)/2),my=Math.max(0,((side?sw:sh)*f*d-H)/2);
   kor=STABIL.klatka(g=>rysujWidok(g,0,0),W,H,[-mx-px,mx-px,-my-py,my-py],[W,H,sw,sh,rot,d.toFixed(3),hw.toFixed(2),px|0,py|0].join());
   const q=Math.min(2,devicePixelRatio||1),w=Math.round(W*q),h=Math.round(H*q);if(stab.width!==w||stab.height!==h){stab.width=w;stab.height=h}
   const g=stab.getContext('2d');g.setTransform(q,0,0,q,0,0);rysujWidok(g,...kor);stab.hidden=false;
-  if(STABIL.wolno()){U.stab=false;stabOff();toast('Ten telefon jest za wolny na stabilizację. Wyłączyłem ją.')}
+  const n=performance.now();if(n-stN>1000){if(!$('more').hidden)$('stabU').textContent=`Stabilizacja: włączona (${Math.round(stI*1000/(n-stN))} kl./s)`;stN=n;stI=0}stI++;
+  if(STABIL.wolno()){const c=STABIL.czas();U.stb=false;stabOff();U.stb=true;petlaStop=true;pushZoom();toast(`Ten telefon jest za wolny na stabilizację (${c} ms).`)}
 }
-function stabOff(){petla++;kor=[0,0];stab.hidden=true;STABIL.zeruj();$('stabU').setAttribute('aria-pressed',U.stab);$('stabU').textContent='Stabilizacja: '+(U.stab?'włączona':'wyłączona')}
-function stabOn(){stabOff();if(!U.stab||tryb!=='lupa')return;const ja=petla;let ost=-1;
+function stabOff(){petla++;kor=[0,0];stab.hidden=true;STABIL.zeruj();$('stabU').setAttribute('aria-pressed',U.stb);$('stabU').textContent='Stabilizacja: '+(U.stb?'włączona':'wyłączona')}
+function stabOn(){stabOff();if(!U.stb||petlaStop||tryb!=='lupa')return;const ja=petla;let ost=-1;
   const dalej=()=>{if(ja===petla)video.requestVideoFrameCallback?video.requestVideoFrameCallback(krok):requestAnimationFrame(krok)};
   const krok=()=>{if(ja!==petla)return;if(orig||!stream||widok!=='kam')return stabOff();if(video.videoWidth&&(video.requestVideoFrameCallback||video.currentTime!==ost)){ost=video.currentTime;stabKlatka()}dalej()};dalej()}
 /* najostrzejsza z kilku kolejnych klatek (ok. 0,4 s): pomija te rozmazane drgnięciem ręki */
@@ -211,7 +212,7 @@ $('cfg').onclick=()=>{const o=$('more').hidden;$('more').hidden=!o;$('cfg').setA
 $('bri').oninput=$('con').oninput=draw;$('rot').onclick=()=>{rot=(rot+90)%360;px=py=0;draw()};
 $('lens').onchange=e=>{U.obiektyw=e.target.value;zapisz();wlacz()};$('jeszcze').onclick=()=>wlacz();
 $('focus').onclick=async()=>{const m=caps.focusMode||[];if(!track||!m.includes('single-shot')&&!m.includes('continuous'))return toast('Telefon sam ustawia ostrość. Odsuń go lekko.');try{await track.applyConstraints({advanced:[{focusMode:m.includes('single-shot')?'single-shot':'continuous'}]});toast('Ustawiam ostrość')}catch{toast('Nie udało się ustawić ostrości.')}};
-$('stabU').onclick=()=>{U.stab=!U.stab;zapisz();stabOn();pushZoom();toast(U.stab?'Stabilizacja włączona':'Stabilizacja wyłączona')};
+$('stabU').onclick=()=>{U.stb=petlaStop||!U.stb;petlaStop=false;zapisz();stabOn();pushZoom();toast(U.stb?'Stabilizacja włączona':'Stabilizacja wyłączona')};
 $('shot').onclick=async()=>{const zr=await najostrzejsza(),c=zr&&kadr(2400,zr);if(!c)return;const g=c.getContext('2d'),I=g.getImageData(0,0,c.width,c.height),d=I.data,b=$('bri').value/100,k=$('con').value/100,q=U.kolory;
   for(let i=0;i<d.length;i+=4){for(let j=i;j<i+3;j++)d[j]=(Math.min(255,d[j]*b)-127.5)*k+127.5;if(q){let v=clamp((.2126*d[i]+.7152*d[i+1]+.0722*d[i+2]-127.5)*1.8+127.5,0,255);if(q>1)v=255-v;d[i]=v;d[i+1]=q===3?v*.9:v;d[i+2]=q===3?0:v}}
   g.putImageData(I,0,0);c.toBlob(x=>{if(!x)return toast('Nie udało się zrobić zdjęcia.');const t=new Date(),p=n=>String(n).padStart(2,'0');nazwa=`kocie-oko-${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}-${p(t.getHours())}${p(t.getMinutes())}${p(t.getSeconds())}.jpg`;blob=x;URL.revokeObjectURL(url);url=URL.createObjectURL(x);$('prev').src=url;let m=false;try{m=navigator.canShare?.({files:[plik()]})}catch{}$('send').hidden=!m;$('dP').showModal()},'image/jpeg',.93)};

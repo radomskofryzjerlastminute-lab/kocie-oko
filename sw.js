@@ -1,8 +1,8 @@
 // Kocie oko: działanie bez internetu i odbiór „Udostępnij”. Po każdej zmianie plików podbij numer wersji.
-const CACHE = 'kocieoko-v3';
+const CACHE = 'kocieoko-v4';
 // czytnik napisów: pobierany raz (zmień numer, gdy podmienisz pliki w ocr/)
 const OCR = 'kocieoko-ocr-1';
-const PLIKI = ['./', 'index.html', 'style.css?v=3', 'mowa.js?v=3', 'stabil.js?v=3', 'czytnik.js?v=3', 'app.js?v=3', 'dodaj.js?v=3', 'manifest.webmanifest', 'ikona-192.png', 'kocie-oko.webp', ...[400, 500, 600].flatMap(w => [`geist-latin-${w}-normal.woff2`, `geist-latin-ext-${w}-normal.woff2`])];
+const PLIKI = ['./', 'index.html', 'style.css?v=4', 'mowa.js?v=4', 'stabil.js?v=4', 'czytnik.js?v=4', 'app.js?v=4', 'dodaj.js?v=4', 'manifest.webmanifest', 'ikona-192.png', 'kocie-oko.webp', ...[400, 500, 600].flatMap(w => [`geist-latin-${w}-normal.woff2`, `geist-latin-ext-${w}-normal.woff2`])];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => Promise.all(PLIKI.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('kocieoko-') && x !== CACHE && x !== OCR && x !== 'kocieoko-udost').map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
