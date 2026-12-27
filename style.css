@@ -47,7 +47,7 @@ details p{padding-bottom:14px;font-weight:400}
 #zol{position:absolute;inset:0;background:#ffe600;mix-blend-mode:multiply;pointer-events:none}
 #cel{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;border:5px solid #fff;box-shadow:0 0 0 4px #000,inset 0 0 0 3px #000;pointer-events:none}
 .wstecz{padding:8px 18px 8px 10px;font-weight:600;gap:6px}
-#stage .wstecz{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top,0px));background:#000d;color:#fff;border:2px solid #fff}
+#stage .wstecz{position:absolute;left:8px;top:calc(8px + env(safe-area-inset-top,0px));min-height:2.45rem;padding:4px 12px 4px 6px;gap:3px;font-size:.92rem;border-radius:12px;background:#0009;color:#fff;border:0}#stage .wstecz svg{width:1.4em;height:1.4em}
 #podp,#toast{position:absolute;left:12px;right:12px;bottom:12px;background:#000d;color:#fff;border-radius:12px;padding:12px 16px;font-size:1.05rem;pointer-events:none;text-align:center}
 #podp.duzy{font-size:1.7rem;font-weight:600}
 #brak{position:absolute;inset:0;display:grid;align-content:center;gap:16px;padding:90px 20px 20px;background:var(--bg);color:var(--ink);text-align:center;touch-action:auto;overflow:auto}#brak button{width:100%;max-width:440px;margin:auto}
@@ -61,15 +61,17 @@ input[type=range]{accent-color:var(--hot);width:100%;height:48px;margin:0}
 .dwa{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 body:not([data-t=lupa]) #pasek,body:not([data-t=lupa]) #zv,body:not([data-t=lupa]) #freeze,body:not([data-t=lupa]) #kol,body:not([data-t=lupa]) #cfg,body[data-t=lupa] #gal,body[data-t=kolor] #gal{display:none}
 /* pasek powiększenia po prawej: zwykły suwak obrócony, więc działa też z czytnikiem ekranu */
-#pasek{position:absolute;right:max(8px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));bottom:12px;width:64px;display:grid;grid-template-rows:60px minmax(0,1fr) 60px;gap:6px}
-#pasek button{background:#000d;color:#fff;border:2px solid #fff;font-size:36px;line-height:1;padding:0;min-height:0}
-.tor{position:relative;container-type:size;background:#000b;border:2px solid #fff;border-radius:32px;overflow:hidden}
-.tor input{position:absolute;left:50%;top:50%;width:calc(100cqh - 16px);height:60px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);appearance:none;-webkit-appearance:none;background:none;touch-action:none;cursor:pointer}
-.tor input::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:#fff}.tor input::-moz-range-track{height:12px;border-radius:6px;background:#fff}
-.tor input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-16px;border-radius:50%;background:#ff4f00;border:4px solid #fff;box-shadow:0 0 0 2px #000}
-.tor input::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:#ff4f00;border:4px solid #fff;box-shadow:0 0 0 2px #000}
-#zv{position:absolute;right:82px;top:calc(20px + env(safe-area-inset-top,0px));background:#000d;color:#fff;border-radius:10px;padding:6px 12px;font-weight:600;pointer-events:none}
-body[data-t=lupa] #toast{right:84px}
+#pasek{position:absolute;right:max(4px,env(safe-area-inset-right,0px));top:calc(8px + env(safe-area-inset-top,0px));bottom:8px;width:2.45rem;display:grid;grid-template-rows:2.45rem minmax(0,1fr) 2.45rem;gap:2px}
+#pasek button{background:#0009;color:#fff;border:0;border-radius:50%;font-size:1.5rem;line-height:1;padding:0;min-height:0}
+.tor{position:relative;container-type:size;overflow:hidden}
+.tor input{position:absolute;left:50%;top:50%;width:calc(100cqh - 4px);height:2.45rem;margin:0;transform:translate(-50%,-50%) rotate(-90deg);appearance:none;-webkit-appearance:none;background:none;touch-action:none;cursor:pointer}
+.tor input::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #0009}.tor input::-moz-range-track{height:5px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #0009}
+.tor input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11.5px;border-radius:50%;background:#ff4f00;border:3px solid #fff;box-shadow:0 0 0 2px #000}
+.tor input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#ff4f00;border:3px solid #fff;box-shadow:0 0 0 2px #000}
+#zv{position:absolute;right:calc(2.45rem + 10px);top:calc(8px + env(safe-area-inset-top,0px));background:#0009;color:#fff;border-radius:10px;padding:5px 9px;font-size:.92rem;font-weight:600;pointer-events:none}
+body[data-t=lupa] #toast{right:calc(2.45rem + 12px)}
+/* w lupie najważniejszy jest obraz, więc dolne przyciski są niższe */
+body[data-t=lupa] #panel{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:7px}body[data-t=lupa] #keys{gap:6px}body[data-t=lupa] #keys button{min-height:52px;padding:5px 4px;gap:2px;font-size:.78rem}body[data-t=lupa] #keys svg{width:22px;height:22px}body[data-t=lupa] #glowny{min-height:52px;padding:4px 14px;font-size:1.15rem;border-radius:16px}
 /* strona lub ekran */
 #ekran h2{margin:16px 0 14px}.op{margin:14px 2px;color:var(--soft);font-weight:400}
 #fA{display:grid;gap:8px;margin-top:18px}#fA .hot{min-height:64px;font-size:1.15rem}
@@ -87,7 +89,7 @@ textarea{width:100%;padding:12px 14px;border:2px solid var(--ink);resize:vertica
 #graj{min-height:76px;font-size:1.4rem;border-radius:20px}
 .tempo{grid-template-columns:1fr auto 1fr;align-items:center}.tempo output{min-width:5.2em;text-align:center}
 @media(max-width:360px){.trzy{grid-template-columns:60px minmax(0,1fr) 60px;gap:6px}#graj{font-size:1.15rem;padding:8px}.tempo{grid-template-columns:1fr 1fr}.tempo output{display:none}.wstecz{padding-right:12px}.aa button{min-width:56px;padding:8px}#start .kaf svg{width:36px;height:36px}}
-:root[data-r="3"] #keys button{min-height:62px}:root[data-r="3"] .tempo output{display:none}:root[data-r="3"] .tempo{grid-template-columns:1fr 1fr}
+:root[data-r="3"] .tempo output{display:none}:root[data-r="3"] .tempo{grid-template-columns:1fr 1fr}
 /* czekanie i okna */
 #czekaj{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;align-content:center;justify-items:center;gap:20px;padding:24px;text-align:center;font-size:1.45rem;font-weight:600}
 #czekaj img{height:150px;width:auto}.pas{width:min(320px,80vw);height:14px;border-radius:9px;background:var(--key);border:2px solid var(--ink);overflow:hidden}.pas i{display:block;height:100%;width:6%;background:var(--hot);transition:width .3s}

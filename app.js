@@ -52,7 +52,7 @@ function draw(){
 function ui(){still.hidden=!orig;video.hidden=!!orig;$('torch').setAttribute('aria-pressed',torch);$('freeze').setAttribute('aria-pressed',!!orig);$('freeze').innerHTML=`<svg><use href="#${orig?'i-graj':'i-stop'}"/></svg><span>${orig?'Na żywo':'Stop klatka'}</span>`;draw()}
 let zBusy=false;
 /* przy stabilizacji aparat zbliża trochę mniej, a resztę powiększamy sami: ten zapas po bokach pozwala przesuwać obraz */
-const celHw=()=>clamp(U.stab?z/Math.min(1.3,z):z,1,hwMax);
+const celHw=()=>clamp(U.stab?z/Math.min(1.3+.5*clamp((z-2)/6,0,1),z):z,1,hwMax);
 async function pushZoom(){if(zBusy||!track||orig||hwMax<=1)return;zBusy=true;try{for(let w;track&&!orig&&Math.abs((w=celHw())-hw)>.01;){await track.applyConstraints({advanced:[{zoom:w*base}]});hw=w;draw()}}catch{hwMax=Math.max(1,hw)}zBusy=false}
 function setZoom(v,cx=0,cy=0){const a=digital();z=clamp(v,1,ZMAX);if(orig)z=Math.max(z,stillHw);const k=digital()/a;px=cx-(cx-px)*k;py=cy-(cy-py)*k;draw();pushZoom()}
 const BLAD={NotAllowedError:'Brak zgody na aparat. Jak ją włączyć, przeczytasz na pierwszym ekranie w „Pomocy”.',NotFoundError:'Nie znaleziono aparatu w tym urządzeniu.',NotReadableError:'Aparat jest zajęty przez inną aplikację. Zamknij ją i spróbuj ponownie.',NoApi:'Ta przeglądarka nie udostępnia aparatu. Otwórz stronę w Chrome lub Safari.'};
@@ -99,7 +99,7 @@ function stabKlatka(){
   const g=stab.getContext('2d');g.setTransform(q,0,0,q,0,0);rysujWidok(g,...kor);stab.hidden=false;
   if(STABIL.wolno()){U.stab=false;stabOff();toast('Ten telefon jest za wolny na stabilizację. Wyłączyłem ją.')}
 }
-function stabOff(){petla++;kor=[0,0];stab.hidden=true;STABIL.zeruj();$('stabU').setAttribute('aria-pressed',U.stab)}
+function stabOff(){petla++;kor=[0,0];stab.hidden=true;STABIL.zeruj();$('stabU').setAttribute('aria-pressed',U.stab);$('stabU').textContent='Stabilizacja: '+(U.stab?'włączona':'wyłączona')}
 function stabOn(){stabOff();if(!U.stab||tryb!=='lupa')return;const ja=petla;let ost=-1;
   const dalej=()=>{if(ja===petla)video.requestVideoFrameCallback?video.requestVideoFrameCallback(krok):requestAnimationFrame(krok)};
   const krok=()=>{if(ja!==petla)return;if(orig||!stream||widok!=='kam')return stabOff();if(video.videoWidth&&(video.requestVideoFrameCallback||video.currentTime!==ost)){ost=video.currentTime;stabKlatka()}dalej()};dalej()}
