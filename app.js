@@ -5,6 +5,8 @@ const SERWER='https://mqocnmjzvysidskgoxrn.supabase.co/functions/v1/kocie-oko',K
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),sup=t=>t?.getCapabilities?.()||{},INAPP=/FBAN|FBAV|Instagram|Messenger/i.test(navigator.userAgent);
 /* ustawienia: tylko w tej przeglądarce */
 let U={r:'1',k:'',lit:1,tempo:1,glos:'',mow:false,ai:0,stb:true,kolory:0,obiektyw:''};try{Object.assign(U,JSON.parse(localStorage.getItem('kocieoko')))}catch{}
+/* numer wersji brany z adresu pliku, więc pokazuje to, co telefon naprawdę wczytał */
+const wersja=/v=(\d+)/.exec(document.currentScript?.src||'')?.[1];if(wersja)document.getElementById('wer').textContent='Wersja '+wersja;
 const zapisz=()=>{try{localStorage.setItem('kocieoko',JSON.stringify(U))}catch{}};
 function wyglad(){KOR.dataset.r=U.r;if(U.k)KOR.dataset.k=U.k;else delete KOR.dataset.k;$('tekst').style.setProperty('--lit',U.lit);MOWA.tempo=U.tempo;MOWA.glos=U.glos;
   for(const[i,k]of[['uR','r'],['uK','k']])for(const b of $(i).children)b.setAttribute('aria-pressed',b.dataset[k]===U[k]);$('uM').checked=U.mow;$('tempo').textContent=NAZWY[U.tempo]||U.tempo}

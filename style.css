@@ -39,6 +39,8 @@ details{background:var(--key);border:2px solid var(--ram);border-radius:14px;mar
 summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 summary::after{content:"";width:11px;height:11px;margin-right:4px;border:solid;border-width:0 3px 3px 0;transform:rotate(45deg)}[open]>summary::after{transform:rotate(-135deg)}
 details p{padding-bottom:14px;font-weight:400}
+#kawa{margin-top:10px}#kawa img{display:block;width:min(100%,240px);height:auto;margin:0 auto 18px;background:#fff;padding:8px;border-radius:12px}.kawaL{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:8px 14px;margin-bottom:14px;border-radius:14px;background:var(--hot);color:var(--hoti);font-weight:600;text-decoration:none}
+#wer{text-align:center;font-weight:400;font-size:.9rem;padding:14px 0 4px}
 /* aparat */
 #stage{position:relative;overflow:hidden;background:#000;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
 #view{position:absolute;inset:0}#view>*{position:absolute;left:50%;top:50%;object-fit:cover}
